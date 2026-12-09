@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testes dos cálculos</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <style>
+    .teste { padding: 6px 0; border-top: 1px solid var(--borda); }
+    .passou { color: var(--sucesso); }
+    .falhou { color: var(--perigo); font-weight: 600; }
+    .detalhe { display: block; font-size: 0.85rem; color: var(--texto-suave); }
+  </style>
+</head>
+<body>
+  <main class="conteudo conteudo-medio">
+    <h1>Testes dos cálculos</h1>
+    <p class="texto-suave">
+      Cada teste confere um exemplo que combinamos no chat. Se mudar o calculos.js,
+      abra esta página de novo: tudo verde = nada quebrou.
+    </p>
+    <p id="placar" class="mensagem"></p>
+    <div id="resultados" class="cartao"></div>
+  </main>
+  <script type="module" src="calculos.test.js"></script>
+</body>
+</html>

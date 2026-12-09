@@ -1,0 +1,115 @@
+/*
+ * base.css — cores, fontes e o tema claro/escuro.
+ *
+ * As cores ficam em VARIÁVEIS CSS (--nome). O resto do CSS nunca usa
+ * uma cor direto, sempre var(--alguma-cor). Para trocar de tema basta
+ * redefinir as variáveis: é isso que [data-tema="escuro"] faz.
+ */
+
+:root {
+  --fundo: #f4f6fb;
+  --superficie: #ffffff;
+  --superficie-2: #eef1f7;
+  --texto: #1b2232;
+  --texto-suave: #5a6375;
+  --borda: #dbe0ea;
+  --primaria: #3056d3;
+  --primaria-hover: #2443ad;
+  --primaria-texto: #ffffff;
+  --perigo: #c42b2b;
+  --perigo-fundo: #fdecec;
+  --sucesso: #177a43;
+  --sucesso-fundo: #e7f6ee;
+
+  /* cores das situações (usadas nas próximas etapas) */
+  --situacao-verde: #177a43;
+  --situacao-amarelo: #a86a05;
+  --situacao-vermelho: #c42b2b;
+  --situacao-cinza: #6b7280;
+
+  --raio: 12px;
+  --sombra: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --fonte: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  color-scheme: light;
+}
+
+/* Tema escuro, ativado de dois jeitos:
+   1) o perfil escolheu "escuro" (data-tema="escuro" no <html>);
+   2) o perfil não escolheu nada e o computador está no modo escuro. */
+:root[data-tema='escuro'] {
+  --fundo: #0f141d;
+  --superficie: #18202c;
+  --superficie-2: #212b3a;
+  --texto: #e7ebf2;
+  --texto-suave: #9aa4b5;
+  --borda: #2c3748;
+  --primaria: #6d8ff5;
+  --primaria-hover: #8aa6ff;
+  --primaria-texto: #0f141d;
+  --perigo: #f07070;
+  --perigo-fundo: #3a1d20;
+  --sucesso: #5fd08f;
+  --sucesso-fundo: #16301f;
+  --situacao-verde: #5fd08f;
+  --situacao-amarelo: #f0c050;
+  --situacao-vermelho: #f07070;
+  --situacao-cinza: #9aa4b5;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    --fundo: #0f141d;
+    --superficie: #18202c;
+    --superficie-2: #212b3a;
+    --texto: #e7ebf2;
+    --texto-suave: #9aa4b5;
+    --borda: #2c3748;
+    --primaria: #6d8ff5;
+    --primaria-hover: #8aa6ff;
+    --primaria-texto: #0f141d;
+    --perigo: #f07070;
+    --perigo-fundo: #3a1d20;
+    --sucesso: #5fd08f;
+    --sucesso-fundo: #16301f;
+    --situacao-verde: #5fd08f;
+    --situacao-amarelo: #f0c050;
+    --situacao-vermelho: #f07070;
+    --situacao-cinza: #9aa4b5;
+    --sombra: 0 1px 3px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+
+/* box-sizing: border-box faz a largura incluir padding e borda.
+   Sem isso, "width: 100%" + padding estoura a tela. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+a {
+  color: var(--primaria);
+}
+
+/* Esconde um elemento (usado pelo JavaScript) */
+.oculto {
+  display: none !important;
+}

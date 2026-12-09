@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas Notas — Matéria</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <header id="topo"></header>
+
+  <main class="conteudo conteudo-medio">
+    <a href="materias.html" class="link-voltar">← Matérias</a>
+
+    <div id="erro-pagina" class="mensagem mensagem-erro oculto"></div>
+
+    <div id="conteudo-materia" class="oculto">
+      <header class="cabecalho-pagina">
+        <h1 class="titulo-materia">
+          <span id="bolinha-materia" class="bolinha-cor bolinha-grande"></span>
+          <span id="nome-materia"></span>
+        </h1>
+        <p id="info-materia" class="texto-suave"></p>
+      </header>
+
+      <!-- Abas dos períodos (1º, 2º, 3º trimestre...) -->
+      <div id="abas" class="abas" role="tablist" aria-label="Períodos"></div>
+
+      <!-- Resumo do período -->
+      <section class="cartao">
+        <div class="cabecalho-cartao">
+          <h2 id="titulo-periodo"></h2>
+          <span id="etiqueta-periodo" class="etiqueta"></span>
+        </div>
+        <p id="frase-periodo" class="frase-resumo"></p>
+
+        <div id="barra-pontos" class="barra-pontos" aria-hidden="true"></div>
+        <div class="legenda" aria-hidden="true">
+          <span><i class="legenda-cor legenda-conquistado"></i>Conquistado</span>
+          <span><i class="legenda-cor legenda-perdido"></i>Perdido</span>
+          <span><i class="legenda-cor legenda-aguardando"></i>Aguardando nota</span>
+          <span><i class="legenda-cor legenda-media"></i>Média</span>
+        </div>
+
+        <div class="grade-resumo">
+          <div class="numero">
+            <span class="numero-rotulo">Pontos distribuídos</span>
+            <strong id="r-distribuidos" class="numero-valor"></strong>
+            <span id="r-distribuidos-aviso" class="numero-detalhe"></span>
+          </div>
+          <div class="numero">
+            <span class="numero-rotulo">Pontos conquistados</span>
+            <strong id="r-conquistados" class="numero-valor"></strong>
+            <span id="r-aproveitamento" class="numero-detalhe"></span>
+          </div>
+          <div class="numero">
+            <span class="numero-rotulo">Pontos em aberto</span>
+            <strong id="r-aberto" class="numero-valor"></strong>
+            <span id="r-aberto-detalhe" class="numero-detalhe"></span>
+          </div>
+          <div class="numero">
+            <span class="numero-rotulo">Falta para a média</span>
+            <strong id="r-falta" class="numero-valor"></strong>
+            <span id="r-falta-detalhe" class="numero-detalhe"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lista e formulário de avaliações -->
+      <section class="cartao">
+        <div class="cabecalho-cartao">
+          <h2>Avaliações</h2>
+          <button type="button" id="botao-adicionar" class="botao">+ Adicionar avaliação</button>
+        </div>
+
+        <form id="form-avaliacao" class="sub-cartao oculto" novalidate>
+          <h3 id="titulo-form"></h3>
+          <p id="dica-cabem" class="campo-dica"></p>
+          <div id="mensagem-avaliacao" class="mensagem oculto" role="alert"></div>
+
+          <div class="linha-campos linha-campos-2">
+            <div class="campo">
+              <label for="av-nome">Nome</label>
+              <input id="av-nome" autocomplete="off" maxlength="60" placeholder="Ex.: Prova 1">
+            </div>
+            <div class="campo">
+              <label for="av-tipo">Tipo</label>
+              <select id="av-tipo"></select>
+            </div>
+            <div class="campo">
+              <label for="av-valor">Valor máximo</label>
+              <input id="av-valor" inputmode="decimal" autocomplete="off" placeholder="Ex.: 10">
+            </div>
+            <div class="campo">
+              <label for="av-nota">Nota tirada <span class="texto-suave">(vazio se ainda não saiu)</span></label>
+              <input id="av-nota" inputmode="decimal" autocomplete="off" placeholder="Ex.: 8,5">
+            </div>
+            <div class="campo">
+              <label for="av-data">Data <span class="texto-suave">(opcional)</span></label>
+              <input id="av-data" type="date">
+            </div>
+            <div class="campo">
+              <label for="av-observacao">Observação <span class="texto-suave">(opcional)</span></label>
+              <input id="av-observacao" autocomplete="off" maxlength="300">
+            </div>
+          </div>
+
+          <div class="linha-botoes">
+            <button type="submit" class="botao">Salvar avaliação</button>
+            <button type="button" id="cancelar-avaliacao" class="botao botao-secundario">Cancelar</button>
+          </div>
+        </form>
+
+        <p id="sem-avaliacoes" class="texto-suave oculto">
+          Nenhuma avaliação neste período. Clique em "+ Adicionar avaliação".
+        </p>
+        <ul id="lista-avaliacoes" class="lista-materias"></ul>
+      </section>
+
+      <!-- Resumo do ano -->
+      <section class="cartao">
+        <div class="cabecalho-cartao">
+          <h2>No ano</h2>
+          <span id="etiqueta-ano" class="etiqueta"></span>
+        </div>
+        <p id="frase-ano" class="frase-resumo"></p>
+        <p id="detalhe-ano" class="texto-suave"></p>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/paginas/materia.js"></script>
+</body>
+</html>

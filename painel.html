@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas Notas — Painel</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <header id="topo"></header>
+
+  <main class="conteudo">
+    <header class="cabecalho-pagina cabecalho-com-acoes">
+      <div>
+        <h1 id="saudacao">Olá!</h1>
+        <p id="escola" class="texto-suave"></p>
+      </div>
+      <div id="filtros" class="filtros oculto">
+        <label class="filtro">
+          <span>Ano</span>
+          <select id="seletor-ano" class="seletor"></select>
+        </label>
+        <label class="filtro">
+          <span>Período</span>
+          <select id="seletor-periodo" class="seletor"></select>
+        </label>
+      </div>
+    </header>
+
+    <section id="aviso-sem-ano" class="cartao oculto">
+      <h2>Primeiro passo</h2>
+      <p class="texto-suave">
+        Você ainda não tem um ano letivo. Vá em
+        <a href="materias.html">Matérias</a> para criar o seu e cadastrar as matérias.
+      </p>
+    </section>
+
+    <section id="aviso-sem-materias" class="cartao oculto">
+      <h2>Nenhuma matéria neste ano</h2>
+      <p class="texto-suave">
+        Cadastre as matérias em <a href="materias.html">Matérias</a>.
+      </p>
+    </section>
+
+    <div id="conteudo-painel" class="oculto">
+      <!-- "2 em risco · 3 atenção · 8 média garantida" -->
+      <div id="contadores" class="contadores"></div>
+
+      <section class="cartao">
+        <h2 id="titulo-grafico"></h2>
+        <div class="area-grafico">
+          <canvas id="grafico" role="img" aria-label="Gráfico de barras com os pontos de cada matéria"></canvas>
+        </div>
+      </section>
+
+      <section class="cartao">
+        <h2>Onde preciso de atenção</h2>
+        <p id="tudo-certo" class="texto-suave oculto">Nenhuma matéria precisa de atenção. 🎉</p>
+        <ol id="lista-atencao" class="lista-atencao"></ol>
+        <p id="garantidas" class="garantidas oculto"></p>
+      </section>
+
+      <section class="cartao">
+        <h2>Todas as matérias</h2>
+        <!-- A tabela rola para o lado em telas pequenas -->
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th scope="col">Matéria</th>
+                <th scope="col" class="numerica">Conquistados</th>
+                <th scope="col" class="numerica">Distribuídos</th>
+                <th scope="col" class="numerica" title="Conquistados ÷ corrigidos">Aproveitamento</th>
+                <th scope="col">Situação</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Chart.js: script comum (não é módulo). Cria a variável global "Chart". -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script type="module" src="js/paginas/painel.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas Notas — Histórico</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <header id="topo"></header>
+
+  <main class="conteudo">
+    <header class="cabecalho-pagina">
+      <h1>Histórico</h1>
+      <p class="texto-suave">Todos os seus anos letivos.</p>
+    </header>
+
+    <section id="aviso-vazio" class="cartao oculto">
+      <p class="texto-suave">
+        Nenhum ano letivo ainda. Crie o primeiro em <a href="materias.html">Matérias</a>.
+      </p>
+    </section>
+
+    <!-- Um cartão por ano -->
+    <div id="lista-anos" class="grade-anos"></div>
+
+    <!-- Matérias x anos: como cada matéria foi em cada ano -->
+    <section id="area-comparacao" class="cartao oculto">
+      <h2>Cada matéria ao longo dos anos</h2>
+      <p class="texto-suave">Total de pontos do ano em cada matéria (matérias com o mesmo nome ficam na mesma linha).</p>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead><tr id="cabecalho-comparacao"></tr></thead>
+          <tbody id="corpo-comparacao"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/paginas/historico.js"></script>
+</body>
+</html>

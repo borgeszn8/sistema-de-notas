@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas Notas — Backup</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <header id="topo"></header>
+
+  <main class="conteudo conteudo-estreito">
+    <header class="cabecalho-pagina">
+      <h1>Backup</h1>
+      <p class="texto-suave">
+        As notas ficam guardadas só neste navegador. Se ele for limpo ou você trocar de
+        computador, elas somem. Baixe um backup de vez em quando e guarde num lugar seguro
+        (pendrive, Google Drive, e-mail).
+      </p>
+    </header>
+
+    <div id="mensagem" class="mensagem oculto" role="status"></div>
+
+    <section class="cartao">
+      <h2>Meus dados</h2>
+      <p class="texto-suave">Só as notas do perfil <strong id="nome-perfil"></strong>.</p>
+      <div class="linha-botoes">
+        <button type="button" id="exportar-meus" class="botao">⬇️ Baixar meu backup</button>
+      </div>
+
+      <div class="sub-cartao bloco-restaurar">
+        <h3>Restaurar meus dados</h3>
+        <p class="campo-dica">
+          Troca <strong>todas</strong> as notas deste perfil pelas do arquivo.
+        </p>
+        <div class="campo">
+          <label for="arquivo-meus">Arquivo de backup (.json)</label>
+          <input id="arquivo-meus" type="file" accept=".json,application/json">
+        </div>
+        <button type="button" id="restaurar-meus" class="botao botao-secundario">Restaurar meus dados</button>
+      </div>
+    </section>
+
+    <section class="cartao">
+      <h2>Backup completo (todos os perfis)</h2>
+      <p class="texto-suave">
+        Todos os perfis deste computador de uma vez. Útil para levar o sistema inteiro para
+        outro computador.
+      </p>
+      <div class="linha-botoes">
+        <button type="button" id="exportar-tudo" class="botao botao-secundario">⬇️ Baixar backup completo</button>
+      </div>
+
+      <div class="sub-cartao bloco-restaurar">
+        <h3>Restaurar tudo</h3>
+        <p class="campo-dica texto-perigo">
+          Apaga TODOS os perfis deste computador e coloca os do arquivo no lugar.
+        </p>
+        <div class="campo">
+          <label for="arquivo-tudo">Arquivo de backup completo (.json)</label>
+          <input id="arquivo-tudo" type="file" accept=".json,application/json">
+        </div>
+        <button type="button" id="restaurar-tudo" class="botao botao-perigo">Restaurar tudo</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/paginas/backup.js"></script>
+</body>
+</html>

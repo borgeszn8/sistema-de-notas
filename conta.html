@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas Notas — Meu perfil</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <header id="topo"></header>
+
+  <main class="conteudo conteudo-estreito">
+    <header class="cabecalho-pagina">
+      <h1>Meu perfil</h1>
+    </header>
+
+    <form id="form-perfil" class="cartao" novalidate>
+      <h2>Dados</h2>
+      <div id="mensagem-perfil" class="mensagem oculto" role="status"></div>
+
+      <div class="campo">
+        <label for="perfil-nome">Nome</label>
+        <input id="perfil-nome" name="nome" autocomplete="off" maxlength="40" required>
+      </div>
+
+      <div class="campo">
+        <label for="perfil-escola">Escola <span class="texto-suave">(opcional)</span></label>
+        <input id="perfil-escola" name="escola" autocomplete="off" maxlength="80">
+      </div>
+
+      <button type="submit" class="botao">Salvar</button>
+    </form>
+
+    <form id="form-excluir" class="cartao cartao-perigo" novalidate>
+      <h2>Excluir perfil</h2>
+      <p class="texto-suave">
+        Apaga este perfil e <strong>todas as notas dele</strong>. Não dá para desfazer.
+        Se quiser guardar as notas, faça um <a href="backup.html">backup</a> antes.
+      </p>
+
+      <div class="campo">
+        <label for="confirmar-nome">Para confirmar, digite <strong id="nome-para-confirmar"></strong></label>
+        <input id="confirmar-nome" autocomplete="off">
+      </div>
+
+      <button type="submit" class="botao botao-perigo" id="botao-excluir" disabled>Excluir perfil</button>
+    </form>
+  </main>
+
+  <script type="module" src="js/paginas/conta.js"></script>
+</body>
+</html>

@@ -1,0 +1,812 @@
+/* componentes.css — peças reutilizáveis: botões, cartões, formulários, avatares */
+
+/* ----------------------------- Botões ----------------------------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--primaria);
+  color: var(--primaria-texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.botao:hover {
+  background: var(--primaria-hover);
+}
+
+.botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.botao-secundario {
+  background: var(--superficie);
+  color: var(--texto);
+  border-color: var(--borda);
+}
+
+.botao-secundario:hover {
+  background: var(--superficie-2);
+}
+
+.botao-perigo {
+  background: var(--perigo);
+  color: #fff;
+}
+
+.botao-perigo:hover {
+  background: var(--perigo);
+  filter: brightness(1.1);
+}
+
+.botao-icone {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Contorno visível ao navegar com a tecla Tab (acessibilidade) */
+:focus-visible {
+  outline: 3px solid var(--primaria);
+  outline-offset: 2px;
+}
+
+/* ----------------------------- Cartões ----------------------------- */
+.cartao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.cartao-perigo {
+  border-color: var(--perigo);
+}
+
+.texto-suave {
+  color: var(--texto-suave);
+}
+
+/* --------------------------- Formulários --------------------------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.campo input {
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo select,
+.seletor {
+  padding: 9px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo select:disabled {
+  opacity: 0.6;
+}
+
+.campo input:focus {
+  outline: 2px solid var(--primaria);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.campo-dica {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.linha-botoes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.caixa-marcar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* ----------------------------- Mensagens ----------------------------- */
+.mensagem {
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  white-space: pre-line; /* "\n" no texto vira quebra de linha */
+}
+
+.mensagem-erro {
+  background: var(--perigo-fundo);
+  color: var(--perigo);
+}
+
+.mensagem-sucesso {
+  background: var(--sucesso-fundo);
+  color: var(--sucesso);
+}
+
+/* ----------------------------- Avatares ----------------------------- */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.avatar-pequeno {
+  width: 34px;
+  height: 34px;
+  font-size: 0.85rem;
+}
+
+/* ------------------- Tela "Quem é você?" ------------------- */
+.grade-perfis {
+  display: grid;
+  /* quantas colunas couberem, cada uma com no mínimo 150px */
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cartao-perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 12px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.1s, border-color 0.1s;
+}
+
+.cartao-perfil:hover {
+  border-color: var(--primaria);
+  transform: translateY(-2px);
+}
+
+.cartao-perfil-nome {
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.cartao-perfil-escola {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.cartao-novo-perfil {
+  border-style: dashed;
+  color: var(--texto-suave);
+}
+
+.cartao-novo-perfil .avatar {
+  background: var(--superficie-2);
+  color: var(--texto-suave);
+}
+
+.cabecalho-pagina {
+  margin-bottom: 24px;
+}
+
+.cabecalho-pagina p {
+  margin: 0;
+}
+
+.botao-pequeno {
+  padding: 5px 10px;
+  font-size: 0.9rem;
+}
+
+.texto-perigo {
+  color: var(--perigo);
+}
+
+.cabecalho-cartao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.cabecalho-cartao h2 {
+  margin: 0;
+}
+
+/* Um bloco dentro do cartão (ex.: formulário de matéria) */
+.sub-cartao {
+  background: var(--superficie-2);
+  border-radius: var(--raio);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* ------------------ Configurações: linhas dos períodos ------------------ */
+.linha-periodo {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr; /* nome mais largo que os números */
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.linha-periodo input {
+  width: 100%;
+  min-width: 0; /* deixa o campo encolher em tela pequena */
+  padding: 9px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+
+.cabecalho-periodos {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  margin-bottom: 4px;
+}
+
+#linhas-periodos {
+  margin-bottom: 16px;
+}
+
+/* ----------------------------- Matérias ----------------------------- */
+.linha-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0 12px;
+}
+
+.campo-cor input[type='color'] {
+  width: 56px;
+  height: 42px;
+  padding: 3px;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .linha-campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lista-materias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item-materia {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--borda);
+}
+
+.item-materia:first-child {
+  border-top: none;
+}
+
+.item-materia-textos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bolinha-cor {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ===================== Etapa 3: tela da matéria ===================== */
+
+.link-voltar {
+  display: inline-block;
+  margin-bottom: 12px;
+  text-decoration: none;
+  color: var(--texto-suave);
+}
+
+.link-voltar:hover {
+  color: var(--texto);
+}
+
+.titulo-materia {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bolinha-grande {
+  width: 20px;
+  height: 20px;
+}
+
+.link-materia {
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-materia:hover {
+  color: var(--primaria);
+  text-decoration: underline;
+}
+
+.resumo-materia {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ------------------------------ Abas ------------------------------ */
+.abas {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.aba {
+  padding: 8px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.aba[aria-selected='true'] {
+  background: var(--primaria);
+  border-color: var(--primaria);
+  color: var(--primaria-texto);
+  font-weight: 600;
+}
+
+/* ---------------------- Etiquetas de situação ---------------------- */
+.etiqueta {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* color-mix: mistura a cor da situação com transparente (fundo clarinho) */
+.situacao-verde    { color: var(--situacao-verde);    background: color-mix(in srgb, var(--situacao-verde) 15%, transparent); }
+.situacao-amarelo  { color: var(--situacao-amarelo);  background: color-mix(in srgb, var(--situacao-amarelo) 18%, transparent); }
+.situacao-vermelho { color: var(--situacao-vermelho); background: color-mix(in srgb, var(--situacao-vermelho) 15%, transparent); }
+.situacao-cinza    { color: var(--situacao-cinza);    background: color-mix(in srgb, var(--situacao-cinza) 18%, transparent); }
+.situacao-neutro   { color: var(--texto-suave);       background: var(--superficie-2); }
+
+.frase-resumo {
+  font-size: 1.05rem;
+  margin: 0 0 16px;
+}
+
+/* --------------------------- Barra de pontos --------------------------- */
+.barra-pontos {
+  position: relative;
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--superficie-2);
+  outline: 1px dashed var(--borda); /* o vazio = pontos não distribuídos */
+  overflow: visible;
+}
+
+.barra-pontos > span:first-child {
+  border-radius: 999px 0 0 999px;
+}
+
+.barra-perdido {
+  background: var(--situacao-vermelho);
+  opacity: 0.45;
+}
+
+.barra-aguardando {
+  background: repeating-linear-gradient(45deg, var(--texto-suave) 0 3px, transparent 3px 7px);
+  opacity: 0.5;
+}
+
+.barra-marca-media {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  margin-left: -1px;
+  background: var(--texto);
+  border-radius: 2px;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 16px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.legenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legenda-cor {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legenda-conquistado { background: var(--primaria); }
+.legenda-perdido { background: var(--situacao-vermelho); opacity: 0.45; }
+.legenda-aguardando { background: repeating-linear-gradient(45deg, var(--texto-suave) 0 2px, transparent 2px 4px); }
+.legenda-media { width: 3px; background: var(--texto); }
+
+/* ------------------------- Os 4 números ------------------------- */
+.grade-resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.numero {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--superficie-2);
+}
+
+.numero-rotulo {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.numero-valor {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums; /* números com a mesma largura */
+}
+
+.numero-detalhe {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+/* --------------------------- Avaliações --------------------------- */
+.linha-campos-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 560px) {
+  .linha-campos-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nota-avaliacao {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Celular: os botões descem para baixo do nome */
+@media (max-width: 560px) {
+  .item-materia {
+    flex-wrap: wrap;
+  }
+  .item-materia .linha-botoes {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* ========================== Etapa 4: painel ========================== */
+
+.filtros {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.contadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* O Chart.js ocupa 100% do pai; a altura é definida aqui */
+.area-grafico {
+  position: relative;
+  height: 320px;
+}
+
+@media (max-width: 560px) {
+  .area-grafico {
+    height: 260px;
+  }
+}
+
+/* ----------------------- Onde preciso de atenção ----------------------- */
+.lista-atencao {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.item-atencao {
+  padding: 12px 14px;
+  border: 1px solid var(--borda);
+  border-left-width: 5px; /* a faixa colorida da situação */
+  border-radius: 10px;
+}
+
+.borda-cinza    { border-left-color: var(--situacao-cinza); }
+.borda-vermelho { border-left-color: var(--situacao-vermelho); }
+.borda-amarelo  { border-left-color: var(--situacao-amarelo); }
+.borda-neutro   { border-left-color: var(--borda); }
+.borda-verde    { border-left-color: var(--situacao-verde); }
+
+.item-atencao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.numeros-atencao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 10px 0 6px;
+}
+
+.numeros-atencao dt {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.numeros-atencao dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.frase-atencao {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.recuperar-ano {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--superficie-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.garantidas {
+  margin: 14px 0 0;
+  color: var(--situacao-verde);
+  font-size: 0.9rem;
+}
+
+/* ------------------------------- Tabela ------------------------------- */
+.tabela-rolagem {
+  overflow-x: auto; /* em tela pequena a tabela rola, a página não */
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabela th,
+.tabela td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+}
+
+.tabela th {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.tabela .numerica {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.celula-materia {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 180px;
+}
+
+/* ===================== Etapa 5: boletim e histórico ===================== */
+
+.botao-alinhado {
+  align-self: flex-end; /* fica na mesma linha do seletor, embaixo do rótulo */
+}
+
+.limite-coluna {
+  display: block;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.tabela-boletim .celula-total {
+  font-weight: 700;
+}
+
+.celula-nome-boletim {
+  min-width: 180px;
+}
+
+.tabela tfoot th,
+.tabela tfoot td {
+  border-bottom: none;
+  border-top: 2px solid var(--borda);
+  font-weight: 700;
+}
+
+.nota-ok {
+  color: var(--situacao-verde);
+}
+
+.nota-baixa {
+  color: var(--situacao-vermelho);
+  font-weight: 700;
+}
+
+.legenda-boletim {
+  font-size: 0.85rem;
+  margin: 12px 0 0;
+}
+
+.grade-anos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0 20px;
+}
+
+.cartao-ano h2 {
+  font-size: 1.8rem;
+}
+
+/* ============================ Etapa 6: backup ============================ */
+
+.bloco-restaurar {
+  margin: 16px 0 0;
+}
+
+.bloco-restaurar h3 {
+  margin-top: 0;
+}
+
+.campo input[type='file'] {
+  padding: 8px;
+}
+
+.restaurar-inicio {
+  margin-top: 24px;
+}
+
+.restaurar-inicio summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.restaurar-inicio[open] summary {
+  margin-bottom: 12px;
+}
+
+/* ======================= Impressão (boletim) =======================
+ * @media print vale só quando a página é impressa ou salva em PDF.
+ * Escondemos o menu e os botões, e usamos fundo branco com letra preta. */
+@media print {
+  :root,
+  :root[data-tema='escuro'] {
+    --fundo: #fff;
+    --superficie: #fff;
+    --superficie-2: #fff;
+    --texto: #000;
+    --texto-suave: #444;
+    --borda: #bbb;
+    --situacao-verde: #0a6b34;
+    --situacao-vermelho: #b00020;
+  }
+  .topo,
+  .nao-imprimir,
+  .link-voltar {
+    display: none !important;
+  }
+  .cartao {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+  .conteudo {
+    padding: 0;
+    max-width: none;
+  }
+}

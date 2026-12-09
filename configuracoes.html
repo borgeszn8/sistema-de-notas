@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas Notas — Configurações</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <header id="topo"></header>
+
+  <main class="conteudo conteudo-estreito">
+    <header class="cabecalho-pagina">
+      <h1>Configurações</h1>
+      <p class="texto-suave">Quantos pontos vale cada período e qual é a média mínima.</p>
+    </header>
+
+    <form id="form-regras" class="cartao" novalidate>
+      <div class="campo">
+        <label for="alvo">O que você quer editar?</label>
+        <select id="alvo"></select>
+        <span id="dica-alvo" class="campo-dica"></span>
+      </div>
+
+      <div class="campo">
+        <label for="tipo-periodo">Sua escola divide o ano em</label>
+        <select id="tipo-periodo"></select>
+        <span id="dica-tipo" class="campo-dica oculto">
+          Este ano já tem avaliações lançadas, então o tipo de período não pode mudar.
+        </span>
+      </div>
+
+      <!-- Cabeçalho das colunas. aria-hidden: cada campo já tem o seu aria-label -->
+      <div class="linha-periodo cabecalho-periodos" aria-hidden="true">
+        <span>Período</span>
+        <span>Total</span>
+        <span>Média</span>
+      </div>
+      <div id="linhas-periodos"></div>
+
+      <div class="campo">
+        <label for="media-ano">Média mínima do ano</label>
+        <input id="media-ano" inputmode="decimal" autocomplete="off">
+        <span id="resumo-ano" class="campo-dica"></span>
+      </div>
+
+      <div id="mensagem-regras" class="mensagem oculto" role="status"></div>
+
+      <div class="linha-botoes">
+        <button type="submit" class="botao">Salvar</button>
+        <button type="button" id="restaurar" class="botao botao-secundario">Voltar ao padrão</button>
+      </div>
+    </form>
+  </main>
+
+  <script type="module" src="js/paginas/configuracoes.js"></script>
+</body>
+</html>

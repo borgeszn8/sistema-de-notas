@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas Notas — Boletim</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <header id="topo"></header>
+
+  <main class="conteudo">
+    <header class="cabecalho-pagina cabecalho-com-acoes">
+      <div>
+        <h1 id="titulo-boletim">Boletim</h1>
+        <p id="dono-boletim" class="texto-suave"></p>
+      </div>
+      <div id="acoes-boletim" class="filtros nao-imprimir oculto">
+        <label class="filtro">
+          <span>Ano</span>
+          <select id="seletor-ano" class="seletor"></select>
+        </label>
+        <button type="button" id="botao-imprimir" class="botao botao-secundario botao-alinhado">🖨️ Imprimir</button>
+      </div>
+    </header>
+
+    <section id="aviso-vazio" class="cartao oculto">
+      <p class="texto-suave">
+        Ainda não há nada para mostrar. Crie um ano letivo e cadastre as matérias em
+        <a href="materias.html">Matérias</a>.
+      </p>
+    </section>
+
+    <section id="area-boletim" class="cartao oculto">
+      <div class="tabela-rolagem">
+        <table class="tabela tabela-boletim">
+          <thead><tr id="cabecalho-tabela"></tr></thead>
+          <tbody id="corpo-tabela"></tbody>
+          <tfoot><tr id="rodape-tabela"></tr></tfoot>
+        </table>
+      </div>
+      <p class="legenda-boletim texto-suave">
+        <span class="nota-ok">Verde</span>: média do período alcançada ·
+        <span class="nota-baixa">Vermelho</span>: abaixo da média, sem pontos em aberto ·
+        Sem cor: ainda em andamento · –: sem notas.
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="js/paginas/boletim.js"></script>
+</body>
+</html>

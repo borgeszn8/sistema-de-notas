@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas Notas — Matérias</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <header id="topo"></header>
+
+  <main class="conteudo conteudo-medio">
+    <header class="cabecalho-pagina cabecalho-com-acoes">
+      <div>
+        <h1>Matérias</h1>
+        <p class="texto-suave">As matérias de cada ano letivo.</p>
+      </div>
+      <div class="linha-botoes" id="acoes-ano">
+        <select id="seletor-ano" class="seletor" aria-label="Ano letivo"></select>
+        <button type="button" id="botao-novo-ano" class="botao botao-secundario">+ Novo ano letivo</button>
+      </div>
+    </header>
+
+    <!-- Aparece quando o perfil ainda não tem nenhum ano -->
+    <section id="area-sem-ano" class="cartao oculto">
+      <h2>Comece criando um ano letivo</h2>
+      <p class="texto-suave">
+        Cada ano guarda as suas matérias, as suas notas e uma cópia das regras de nota
+        (as da tela Configurações).
+      </p>
+    </section>
+
+    <form id="form-novo-ano" class="cartao oculto" novalidate>
+      <h2>Novo ano letivo</h2>
+      <div id="mensagem-ano" class="mensagem oculto" role="alert"></div>
+
+      <div class="campo">
+        <label for="novo-ano-numero">Ano</label>
+        <input id="novo-ano-numero" type="number" min="1900" max="2200" step="1">
+      </div>
+
+      <div class="campo" id="campo-copiar">
+        <label for="novo-ano-copiar">Copiar matérias de</label>
+        <select id="novo-ano-copiar"></select>
+        <span class="campo-dica">Copia só o nome, a cor e o professor. As notas não vêm junto.</span>
+      </div>
+
+      <div class="linha-botoes">
+        <button type="submit" class="botao">Criar ano</button>
+        <button type="button" id="cancelar-novo-ano" class="botao botao-secundario">Cancelar</button>
+      </div>
+    </form>
+
+    <!-- Aparece quando existe pelo menos um ano -->
+    <div id="area-ano" class="oculto">
+      <section class="cartao">
+        <div class="cabecalho-cartao">
+          <h2>Matérias de <span id="ano-titulo"></span></h2>
+          <button type="button" id="botao-adicionar-materia" class="botao">+ Adicionar matéria</button>
+        </div>
+
+        <form id="form-materia" class="sub-cartao oculto" novalidate>
+          <h3 id="titulo-form-materia">Nova matéria</h3>
+          <div id="mensagem-materia" class="mensagem oculto" role="alert"></div>
+
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="materia-nome">Nome</label>
+              <input id="materia-nome" autocomplete="off" maxlength="60">
+            </div>
+            <div class="campo">
+              <label for="materia-professor">Professor <span class="texto-suave">(opcional)</span></label>
+              <input id="materia-professor" autocomplete="off" maxlength="60">
+            </div>
+            <div class="campo campo-cor">
+              <label for="materia-cor">Cor</label>
+              <input id="materia-cor" type="color">
+            </div>
+          </div>
+
+          <div class="linha-botoes">
+            <button type="submit" class="botao">Salvar matéria</button>
+            <button type="button" id="cancelar-materia" class="botao botao-secundario">Cancelar</button>
+          </div>
+        </form>
+
+        <p id="sem-materias" class="texto-suave oculto">
+          Nenhuma matéria ainda. Clique em "+ Adicionar matéria".
+        </p>
+        <ul id="lista-materias" class="lista-materias"></ul>
+      </section>
+
+      <section class="cartao cartao-perigo">
+        <h2>Excluir ano letivo</h2>
+        <p class="texto-suave">
+          Apaga o ano <strong id="ano-para-excluir"></strong> com todas as matérias e notas dele.
+          Não dá para desfazer.
+        </p>
+        <button type="button" id="botao-excluir-ano" class="botao botao-perigo">Excluir ano</button>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/paginas/materias.js"></script>
+</body>
+</html>

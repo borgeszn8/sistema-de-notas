@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas Notas — Quem é você?</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <main class="conteudo conteudo-estreito">
+    <header class="cabecalho-pagina">
+      <h1>📘 Minhas Notas</h1>
+      <p class="texto-suave">Quem está usando agora?</p>
+    </header>
+
+    <!-- Os cartões dos perfis são criados pelo JavaScript (paginas/inicio.js) -->
+    <div id="lista-perfis" class="grade-perfis"></div>
+
+    <p id="sem-perfis" class="texto-suave oculto">
+      Ainda não tem ninguém aqui. Crie o primeiro perfil!
+    </p>
+
+    <label class="caixa-marcar" id="area-lembrar">
+      <input type="checkbox" id="lembrar">
+      Lembrar de mim neste computador
+    </label>
+
+    <!-- Formulário de novo perfil: começa escondido -->
+    <form id="form-novo-perfil" class="cartao oculto" style="margin-top: 20px" novalidate>
+      <h2>Novo perfil</h2>
+      <div id="mensagem-novo" class="mensagem oculto" role="alert"></div>
+
+      <div class="campo">
+        <label for="novo-nome">Nome</label>
+        <input id="novo-nome" name="nome" autocomplete="off" maxlength="40" required>
+      </div>
+
+      <div class="campo">
+        <label for="novo-escola">Escola <span class="texto-suave">(opcional)</span></label>
+        <input id="novo-escola" name="escola" autocomplete="off" maxlength="80">
+      </div>
+
+      <div class="linha-botoes">
+        <button type="submit" class="botao">Criar e entrar</button>
+        <button type="button" class="botao botao-secundario" id="cancelar-novo">Cancelar</button>
+      </div>
+    </form>
+
+    <!-- <details> é uma caixa que abre e fecha sozinha, sem JavaScript -->
+    <details class="cartao restaurar-inicio">
+      <summary>Restaurar um backup</summary>
+      <p class="campo-dica">
+        Backup de um perfil: cria o perfil neste computador.
+        Backup completo: troca todos os perfis deste computador pelos do arquivo.
+      </p>
+      <div id="mensagem-restaurar" class="mensagem oculto" role="alert"></div>
+      <div class="campo">
+        <label for="arquivo-backup">Arquivo de backup (.json)</label>
+        <input id="arquivo-backup" type="file" accept=".json,application/json">
+      </div>
+      <button type="button" id="botao-restaurar" class="botao botao-secundario">Restaurar</button>
+    </details>
+  </main>
+
+  <!-- type="module" permite usar import/export entre os arquivos -->
+  <script type="module" src="js/paginas/inicio.js"></script>
+</body>
+</html>
